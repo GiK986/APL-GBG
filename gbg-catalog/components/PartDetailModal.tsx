@@ -11,13 +11,16 @@ import { TM1_ORIGIN } from '@/lib/tm1';
 
 const OE_REFERENCE_SEARCH_FILTER = 66; // SearchFilters.OeReference | TradeReference_KARTREF
 
+// sourceId: TM1 overwrites any useNewModal we send with a modal type derived
+// from the top-level sourceId. Without one it picks "Morpheus", which renders
+// an empty modal; "TMNOVA" maps to AppModal, which works.
 function openOeAftermarket(oeNumber: string) {
   window.parent.postMessage(
     JSON.stringify({
+      sourceId: 'TMNOVA',
       openArticleList: {
         direct: { query: oeNumber, searchFilter: OE_REFERENCE_SEARCH_FILTER },
         inModal: true,
-        useNewModal: true,
       },
     }),
     TM1_ORIGIN,
